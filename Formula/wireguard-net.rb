@@ -1,9 +1,9 @@
 class WireguardNet < Formula
   desc "Dynamic dual-stack WireGuard tunnel & macOS auto-healing daemon"
   homepage "https://github.com/adaex/wireguard-net"
-  url "https://github.com/adaex/wireguard-net/releases/download/v6.12.2/wireguard-net_v6.12.2_darwin_arm64.tar.gz"
-  version "6.12.2"
-  sha256 "ea45d8569be070bab517fb330ca77bf7654125da4ad8139fb764792ef190cf61"
+  url "https://github.com/adaex/wireguard-net/releases/download/v6.12.3/wireguard-net_v6.12.3_darwin_arm64.tar.gz"
+  version "6.12.3"
+  sha256 "2762ac8787c4018a7e406d396e9898dba948a258b3efa7aeacd9da4a300dbc5b"
   license "MIT"
 
   depends_on arch: :arm64
