@@ -1,9 +1,9 @@
 class WireguardNet < Formula
   desc "Dynamic dual-stack WireGuard tunnel & macOS auto-healing daemon"
   homepage "https://github.com/adaex/wireguard-net"
-  url "https://github.com/adaex/wireguard-net/releases/download/v6.12.5/wireguard-net_v6.12.5_darwin_arm64.tar.gz"
-  version "6.12.5"
-  sha256 "c5c0d8b66c06562a72c8d1e1dad7386f6efa1837d0cc0a3bf376dfb75eef86d1"
+  url "https://github.com/adaex/wireguard-net/releases/download/v6.12.6/wireguard-net_v6.12.6_darwin_arm64.tar.gz"
+  version "6.12.6"
+  sha256 "49ce9d69c892286bc7c1f57c6efe5502f52281d6f9e877bca32fec27a28e701c"
   license "MIT"
 
   depends_on arch: :arm64
@@ -13,6 +13,7 @@ class WireguardNet < Formula
   def install
     bin.install "wireguard-net"
     bin.install_symlink "wireguard-net" => "wgn"
+    libexec.install "wireguard-go" if File.exist?("wireguard-go")
   end
 
   def caveats
@@ -27,5 +28,6 @@ class WireguardNet < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/wireguard-net version")
     assert_match version.to_s, shell_output("#{bin}/wgn version")
+    assert_match "wireguard-go", shell_output("#{libexec}/wireguard-go --version") if (libexec/"wireguard-go").exist?
   end
 end
